@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono, Instrument_Sans } from "next/font/google";
+import "./globals.css";
+import { cn } from "@/lib/utils";
+import { ThemeProvider } from "next-themes";
+import QueryProvider from "@/components/providers/query-provider";
+
+const instrumentSansHeading = Instrument_Sans({subsets:['latin'],variable:'--font-heading'});
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "RepoPilot — Chat with your GitHub repositories",
+  description:
+    "AI-powered GitHub repository analysis and codebase assistant. Connect GitHub, index your repos, and ask questions with exact file and line references.",
+  icons: {
+    icon: "/repopilot-favicon.svg",
+    shortcut: "/repopilot-favicon.svg",
+  },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={cn(
+        "dark h-full antialiased",
+        geistSans.variable,
+        geistMono.variable,
+        instrumentSansHeading.variable
+      )}
+      suppressHydrationWarning
+    >
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <QueryProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            forcedTheme="dark"
+            enableSystem={false}
+            disableTransitionOnChange
+          >
+            {children}
+          </ThemeProvider>
+        </QueryProvider>
+      </body>
+    </html>
+  );
+}
