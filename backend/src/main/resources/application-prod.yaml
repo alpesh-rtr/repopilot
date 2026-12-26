@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: backend
+
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ***************************
+            client-secret: ***********************************
+            scope:
+              - read:user
+              - user:email
+              - repo
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            authorization-grant-type: authorization_code
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+      embedding:
+        options:
+          model: text-embedding-3-small
+
+  datasource:
+    url: ********************
+    username: *********************
+    password: *******************
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Kolkata
+    open-in-view: false
+
+jwt-secret: ********************************
